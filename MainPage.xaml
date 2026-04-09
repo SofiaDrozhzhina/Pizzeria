@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pizzeria.MainPage">
+
+    <!-- Главная сетка: первый ряд для заголовка с кнопкой, второй ряд для списка -->
+    <Grid RowDefinitions="Auto, *" Padding="20">
+
+        <!-- Ряд 0: Заголовок и кнопка корзины -->
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,20">
+            <Label Grid.Column="0" 
+                   Text="Наше меню" 
+                   FontSize="32" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center"/>
+
+            <Button Grid.Column="1" 
+                    Text="🛒 Корзина" 
+                    Clicked="OnGoToCart" 
+                    BackgroundColor="Transparent" 
+                    TextColor="Black"
+                    VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Ряд 1: Список пицц -->
+        <CollectionView Grid.Row="1" x:Name="PizzaList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,0,0,15" CornerRadius="15" HasShadow="True">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{Binding Name}" FontSize="20" FontAttributes="Bold"/>
+                            <Label Text="{Binding Description}" FontSize="14" TextColor="Gray"/>
+
+                            <Grid ColumnDefinitions="*, Auto" Margin="0,10,0,0">
+                                <Label Grid.Column="0" 
+                                       Text="{Binding BasePrice, StringFormat='{0} ₽'}" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold" 
+                                       VerticalOptions="Center"/>
+
+                                <Button Grid.Column="1" 
+                                        Text="Выбрать"
+                                        Clicked="OnSelectPizza"
+                                        CommandParameter="{Binding .}"
+                                        CornerRadius="10"
+                                        BackgroundColor="Orange"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

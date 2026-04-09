@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pizzeria.ConstructorPage"
+             Title="ConstructorPage">
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label x:Name="PizzaNameLabel" FontSize="24" FontAttributes="Bold"/>
+
+        <Label Text="Выберите размер:" FontAttributes="Bold"/>
+        <Picker x:Name="SizePicker" Title="Размер"/>
+
+        <Label Text="Дополнительные ингредиенты:" FontAttributes="Bold"/>
+        <CollectionView x:Name="IngredientsList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout Spacing="10" Padding="5">
+                        <CheckBox IsChecked="{Binding IsSelected}" VerticalOptions="Center"/>
+                        <Label Text="{Binding Name}" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Добавить в корзину" Clicked="OnAddToCart" BackgroundColor="Green" TextColor="White"/>
+    </VerticalStackLayout>
+</ContentPage>

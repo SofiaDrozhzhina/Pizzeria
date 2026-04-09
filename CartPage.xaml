@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pizzeria.CartPage"
+             Title="Мой заказ">
+    <Grid RowDefinitions="*, Auto" Padding="20">
+        <CollectionView x:Name="CartList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,0,0,10">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Pizza.Name}" FontAttributes="Bold"/>
+                            <Label Text="{Binding Size.Name}"/>
+                            <Stepper Value="{Binding Quantity}" Minimum="1" Maximum="10"/>
+                            <Label Text="{Binding TotalPrice, StringFormat='Цена: {0:F0} ₽'}"/>
+                            <Button Text="Удалить" CommandParameter="{Binding .}" Clicked="OnRemoveClicked"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="10">
+            <Label x:Name="TotalLabel" FontSize="20" FontAttributes="Bold"/>
+            <Button Text="Оформить заказ" Clicked="OnCheckoutClicked"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
